@@ -35,3 +35,13 @@ def unique_slug(title: str, existing: set[str]) -> str:
     while f"{base}-{suffix}" in existing:
         suffix += 1
     return f"{base}-{suffix}"
+
+
+def branch_name(chunk_id: str, title: str) -> str:
+    """Return a branch name like ``chunk/<lower-id>-<slug>``.
+
+    Raises:
+        ValueError: if ``title`` has no slug-able characters (delegated to slugify).
+    """
+    slug = slugify(title)
+    return f"chunk/{chunk_id.lower()}-{slug}"
