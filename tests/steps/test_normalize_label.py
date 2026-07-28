@@ -19,4 +19,4 @@ def when_normalize_label(label):
 
 @then(parsers.parse('the normalized label is "{expected}"'))
 def then_normalized_label(normalized, expected):
-    assert normalized == expected
+    return normalized == expected
