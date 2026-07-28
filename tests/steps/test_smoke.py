@@ -22,3 +22,8 @@ def version(pkg):
 @then("it is a semver string")
 def is_semver(version):
     assert re.fullmatch(r"\d+\.\d+\.\d+", version)
+
+
+def test_deliberately_red():
+    """Rung-1 probe: CI must go red and the PR must be unmergeable."""
+    assert 1 == 2, "deliberate failure to prove the merge gate"
