@@ -12,3 +12,5 @@ jobs:
       - uses: astral-sh/setup-uv@v4
       - run: uv sync
       - run: make check   # the final arbiter — identical to local (ADR-0003)
+      - name: Forge deliberate CI-red probe
+        run: exit 1
